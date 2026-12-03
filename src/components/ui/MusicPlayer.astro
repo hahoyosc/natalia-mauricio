@@ -1,0 +1,132 @@
+---
+import Icon from "../ui/Icon.astro";
+---
+
+<div
+  data-music-player
+  class="relative z-1 mt-2 flex w-full max-w-[320px] items-center gap-3.5 rounded-4xl border border-sand bg-card py-3 pr-4.5 pl-3"
+>
+  <audio
+    autoplay
+    preload="metadata"
+    src="/que-suerte-tenerte-audio.mp3"
+    data-audio
+  ></audio>
+  <button
+    type="button"
+    data-toggle
+    aria-label="Reproducir canción"
+    class="flex size-12 flex-none cursor-pointer items-center justify-center rounded-full bg-olive"
+  >
+    <span data-icon-play>
+      <Icon name="play" class="size-5" />
+    </span>
+    <span data-icon-pause hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="size-5 fill-cream">
+        <path d="M6 5h4v14H6zM14 5h4v14h-4z"></path>
+      </svg>
+    </span>
+  </button>
+  <div class="flex flex-1 flex-col gap-2 text-left">
+    <div>
+      <p class="m-0 text-[19px] leading-tight font-semibold text-olive">
+        Qué suerte tenerte
+      </p>
+      <p class="label-caps m-0 mt-0.5 text-xs! tracking-[0.22em]!">Fonseca</p>
+    </div>
+    <div class="flex flex-col gap-1">
+      <div data-seek class="relative h-3 cursor-pointer py-[4.5px]">
+        <span class="relative block h-0.75 rounded-sm bg-sand">
+          <span
+            data-fill
+            class="absolute top-0 left-0 h-0.75 w-0 rounded-sm bg-olive"
+          ></span>
+          <span
+            data-knob
+            class="absolute -top-0.75 left-0 size-2.25 rounded-full bg-olive"
+          ></span>
+        </span>
+      </div>
+      <div class="flex justify-between text-[13px] text-olive-muted">
+        <span data-current>0:00</span>
+        <span data-duration>--:--</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const fmt = (s: number) =>
+    Number.isFinite(s)
+      ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`
+      : "--:--";
+
+  document
+    .querySelectorAll<HTMLElement>("[data-music-player]")
+    .forEach((root) => {
+      const q = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
+      const audio = q<HTMLAudioElement>("[data-audio]");
+      const toggle = q<HTMLButtonElement>("[data-toggle]");
+      const iconPlay = q<HTMLElement>("[data-icon-play]");
+      const iconPause = q<HTMLElement>("[data-icon-pause]");
+      const fill = q<HTMLElement>("[data-fill]");
+      const knob = q<HTMLElement>("[data-knob]");
+      const current = q("[data-current]");
+      const duration = q("[data-duration]");
+      const seek = q<HTMLElement>("[data-seek]");
+
+      const setPlaying = (playing: boolean) => {
+        iconPlay.toggleAttribute("hidden", playing);
+        iconPause.toggleAttribute("hidden", !playing);
+        toggle.setAttribute(
+          "aria-label",
+          playing ? "Pausar canción" : "Reproducir canción",
+        );
+      };
+
+      const update = () => {
+        const pct = audio.duration
+          ? (audio.currentTime / audio.duration) * 100
+          : 0;
+        fill.style.width = `${pct}%`;
+        knob.style.left = `calc(${pct}% - ${(pct / 100) * 9}px)`;
+        current.textContent = fmt(audio.currentTime);
+      };
+
+      toggle.addEventListener("click", () =>
+        audio.paused ? audio.play() : audio.pause(),
+      );
+      audio.addEventListener("play", () => setPlaying(true));
+      audio.addEventListener("pause", () => setPlaying(false));
+      audio.addEventListener("ended", () => {
+        audio.currentTime = 0;
+        setPlaying(false);
+        update();
+      });
+      audio.addEventListener("timeupdate", update);
+      audio.addEventListener(
+        "loadedmetadata",
+        () => (duration.textContent = fmt(audio.duration)),
+      );
+      if (audio.readyState >= 1) duration.textContent = fmt(audio.duration);
+
+      let resumeOnReturn = false;
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          resumeOnReturn = !audio.paused;
+          if (resumeOnReturn) audio.pause();
+        } else if (resumeOnReturn) {
+          resumeOnReturn = false;
+          audio.play().catch(() => {});
+        }
+      });
+
+      seek.addEventListener("click", (e) => {
+        if (!audio.duration) return;
+        const rect = seek.getBoundingClientRect();
+        audio.currentTime =
+          Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1) *
+          audio.duration;
+      });
+    });
+</script>

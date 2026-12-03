@@ -1,0 +1,61 @@
+---
+import Icon from "../ui/Icon.astro";
+
+const events = [
+  {
+    icon: "church",
+    time: "4:00 p.m.",
+    title: "Misa",
+    place: "Iglesia Nuestra Señora del Carmen",
+    city: "Gómez Plata, Antioquia",
+    map: "https://share.google/bsW42qYdnP4yrTi4c",
+  },
+  {
+    icon: "pin",
+    time: "6:00 p.m.",
+    title: "Recepción",
+    place: "Rancho El Paso",
+    city: "Gómez Plata, Antioquia",
+    map: "https://share.google/TRDGmIqT87Z1zfjUh",
+  },
+] as const;
+---
+
+<section class="relative isolate flex w-full flex-col items-center gap-3.5 px-10 py-24 text-center">
+  <div class="fade-edges absolute inset-0 -z-10 bg-[#DCE0C8] bg-[radial-gradient(ellipse_at_15%_25%,#C9D0AF_0%,transparent_60%),radial-gradient(ellipse_at_85%_70%,#B9C5A0_0%,transparent_58%)]"></div>
+
+  <span class="label-caps text-2xl">Itinerario</span>
+
+  <div class="relative mt-1.5 w-full max-w-82.5">
+    <div class="absolute top-10 bottom-10 left-16.5 w-px bg-olive-muted"></div>
+    {events.map((e) => (
+      <div class="relative flex min-h-16.5 w-full items-center gap-3.5 py-3.5">
+        <div class="flex w-12 justify-center">
+          <Icon name={e.icon} />
+        </div>
+        <span class="relative z-1 mx-0.5 size-2.25 flex-none rounded-full bg-olive-muted" />
+        <div class="flex flex-col items-start gap-0.5 text-left">
+          <p class="label-caps m-0 text-lg">{e.time}</p>
+          <p class="m-0 text-[22px] leading-[1.4]">{e.title}</p>
+          <p class="m-0 text-[19px] leading-[1.4] font-semibold">{e.place}</p>
+          <p class="m-0 text-[19px] leading-[1.4] italic">{e.city}</p>
+          <a
+            href={e.map}
+            target="_blank"
+            rel="noopener"
+            class="mt-2 inline-flex min-h-11.5 items-center gap-2 rounded-full bg-olive px-4.5 text-[13px] font-semibold tracking-[0.16em] text-cream no-underline hover:bg-olive-dark"
+          >
+            <Icon name="pin" class="size-4 stroke-cream!" />
+            VER UBICACIÓN
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="flex w-full justify-center px-10 pt-7 pb-2 text-center">
+  <p class="m-0 text-[19px] leading-[1.4] italic">
+    Nos encantaría compartir contigo el comienzo de nuestra historia.
+  </p>
+</section>

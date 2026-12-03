@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import floralCorner from "../../assets/images/floral-corner.png";
+import floralBranch from "../../assets/images/floral-branch.png";
+import floralSmall from "../../assets/images/floral-small.png";
+
+interface Props {
+  type: "corner" | "branch" | "small";
+  class?: string;
+}
+
+const images = {
+  corner: floralCorner,
+  branch: floralBranch,
+  small: floralSmall,
+};
+const { type, class: className } = Astro.props;
+---
+
+<Image
+  src={images[type]}
+  alt=""
+  class:list={["pointer-events-none absolute h-auto", className]}
+/>

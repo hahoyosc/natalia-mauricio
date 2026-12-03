@@ -1,0 +1,18 @@
+---
+import Daisy from "../ui/Daisy.astro";
+import HeartDivider from "../ui/HeartDivider.astro";
+---
+
+<section class="relative isolate flex w-full flex-1 flex-col items-center justify-center gap-3 px-8 pt-9 pb-17.5 text-center">
+  <Daisy variant={8} size={140} style="left:-10px;bottom:-24px" />
+  <Daisy
+    variant={2}
+    size={140}
+    style="right:-10px;bottom:-24px;transform:scaleX(-1)"
+  />
+  <HeartDivider />
+  <span class="label-caps relative z-1">Esperamos celebrar contigo</span>
+  <p class="relative z-1 m-0 font-script text-[46px] leading-[1.05]">
+    Natalia y Mauricio
+  </p>
+</section>

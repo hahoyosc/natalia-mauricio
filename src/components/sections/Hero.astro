@@ -1,0 +1,27 @@
+---
+import Ornament from "../ui/Ornament.astro";
+import MusicPlayer from "../ui/MusicPlayer.astro";
+import HeartDivider from "../ui/HeartDivider.astro";
+---
+
+<section class="relative flex w-full flex-col items-center gap-4.5 px-8 pt-30 pb-9 text-center">
+  <Ornament type="corner" class="-top-2 -right-4 w-37.5" />
+  <Ornament type="corner" class="top-0 left-0 w-37.5 -scale-x-100" />
+
+  <p class="relative z-1 m-0 max-w-75 text-2xl leading-[1.45] italic">
+    Nos encontramos, nos elegimos <br />y ahora nos prometemos
+    <br />
+    la vida.
+  </p>
+
+  <div class="relative z-1 mt-5 flex items-center gap-5.5 text-[92px] leading-none font-normal">
+    <span>N</span>
+    <span class="h-23 w-px bg-olive"></span>
+    <span>M</span>
+  </div>
+
+  <span class="label-caps relative z-1">Nuestra boda</span>
+
+  <MusicPlayer />
+  <HeartDivider />
+</section>

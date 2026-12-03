@@ -1,0 +1,31 @@
+---
+import Daisy from "../ui/Daisy.astro";
+import Ornament from "../ui/Ornament.astro";
+---
+
+<section class="relative isolate flex w-full flex-col items-center gap-1.5 px-8 pt-9 pb-37.5 text-center">
+  <Daisy
+    variant={4}
+    size={170}
+    style="right:-76px;top:140px;transform:rotate(-90deg)"
+  />
+  <Daisy
+    variant={6}
+    size={130}
+    style="left:-45px;bottom:275px;transform:rotate(90deg)"
+  />
+  <Ornament type="branch" class="-bottom-6 left-0 w-37.5" />
+  <Ornament type="branch" class="top-88.5 right-0 w-35 -scale-x-100" />
+
+  <p class="relative z-1 m-0 font-script text-[88px] leading-[1.05]">Juan</p>
+  <p class="label-caps relative z-1 mt-4.5 max-w-65 leading-[1.7]!">
+    Tenemos el honor de invitarte a nuestra boda
+  </p>
+  <span class="label-caps relative z-1 mt-2.5">Sábado</span>
+
+  <div class="relative z-1 flex items-center gap-3.5">
+    <span class="label-caps border-y border-sand px-2.5 py-1">Enero</span>
+    <span class="text-[64px] leading-none font-normal">16</span>
+    <span class="label-caps border-y border-sand px-2.5 py-1">2027</span>
+  </div>
+</section>

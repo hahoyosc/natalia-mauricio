@@ -1,11 +1,77 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import Message from "../components/sections/Message.astro";
+import DateSection from "../components/sections/DateSection.astro";
+import Itinerary from "../components/sections/Itinerary.astro";
+import DressCode from "../components/sections/DressCode.astro";
+import Seats from "../components/sections/Seats.astro";
+import Gift from "../components/sections/Gift.astro";
+import Rsvp from "../components/sections/Rsvp.astro";
+import Footer from "../components/sections/Footer.astro";
+import PhotoFrame from "../components/ui/PhotoFrame.astro";
+import Daisy from "../components/ui/Daisy.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import coupleLaughing from "../assets/images/couple-laughing.jpg";
+import rings from "../assets/images/rings.jpg";
+import coupleDaisies from "../assets/images/couple-daisies.jpg";
+import couplePark from "../assets/images/couple-park.jpg";
+import coupleTree from "../assets/images/couple-tree.jpg";
 ---
 
 <Layout>
-	<Welcome />
+  <Hero />
+  <PhotoFrame
+    src={coupleLaughing}
+    alt="La pareja riendo junta bajo un árbol"
+    class="h-107.5 w-[calc(100%-32px)]"
+    position="55% 40%"
+  />
+  <Message />
+  <DateSection />
+  <PhotoFrame
+    src={rings}
+    alt="Los anillos de matrimonio sobre un tronco"
+    class="h-95 w-[calc(100%-32px)]"
+    position="55% 42%"
+  />
+  <Itinerary />
+
+  <section class="relative isolate flex justify-center px-8 pt-11 pb-9">
+    <Daisy
+      variant={10}
+      size={130}
+      style="left:-24px;top:-34px;transform:rotate(180deg)"
+    />
+    <PhotoFrame
+      src={coupleDaisies}
+      alt="La pareja besándose detrás de un ramo de margaritas"
+      class="h-57.5 w-44"
+      position="45% 40%"
+    />
+  </section>
+
+  <DressCode />
+  <Seats />
+  <Gift />
+
+  <section class="flex justify-center px-8 pt-9">
+    <PhotoFrame
+      src={couplePark}
+      alt="La pareja abrazada de espaldas en un parque"
+      class="h-85 w-65"
+      position="50% 40%"
+      arch
+    />
+  </section>
+
+  <Rsvp />
+  <Footer />
+
+  <PhotoFrame
+    src={coupleTree}
+    alt="La pareja sentada junto a un árbol enorme"
+    class="h-95 w-[calc(100%-32px)]"
+    position="80% 50%"
+  />
 </Layout>

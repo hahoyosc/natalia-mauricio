@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Pinyon Script";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/pinyon-script.woff2") format("woff2");
+}
+
+@theme {
+  --color-cream: #f1eddf;
+  --color-cream-soft: #f7f4ea;
+  --color-paper: #fffdf6;
+  --color-card: #e8e3cf;
+  --color-olive: #3f4a2a;
+  --color-olive-dark: #2c3520;
+  --color-olive-muted: #48532e;
+  --color-sand: #a5a38a;
+  --color-input-border: #6b6f52;
+
+  --font-serif: "Cormorant Garamond", serif;
+  --font-script: "Pinyon Script", cursive;
+
+  --shadow-photo: 0 2px 8px rgba(63, 74, 42, 0.18);
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--color-olive);
+}
+
+@utility label-caps {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-olive-muted);
+}
+
+.fade-edges {
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+@media (min-width: 431px) {
+  .fade-edges {
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+.daisy {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("../assets/images/daisies-sprite.png");
+  background-size: 500% 200%;
+  background-repeat: no-repeat;
+}
+.daisy-1 { background-position: 0% 0%; }
+.daisy-2 { background-position: 25% 0%; }
+.daisy-3 { background-position: 50% 0%; }
+.daisy-4 { background-position: 75% 0%; }
+.daisy-5 { background-position: 100% 0%; }
+.daisy-6 { background-position: 0% 100%; }
+.daisy-7 { background-position: 25% 100%; }
+.daisy-8 { background-position: 50% 100%; }
+.daisy-9 { background-position: 75% 100%; }
+.daisy-10 { background-position: 100% 100%; }

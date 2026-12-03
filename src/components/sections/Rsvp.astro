@@ -1,0 +1,49 @@
+---
+import Daisy from "../ui/Daisy.astro";
+import Icon from "../ui/Icon.astro";
+---
+
+<section class="relative isolate flex w-full flex-col items-center gap-3.5 px-8 py-9 text-center">
+  <Daisy
+    variant={3}
+    size={150}
+    style="right:-55px;top:5px;transform:rotate(-90deg)"
+  />
+  <Daisy
+    variant={1}
+    size={120}
+    style="left:-46px;bottom:70px;transform:rotate(90deg)"
+  />
+
+  <Icon name="chat" />
+  <span class="label-caps">Confirma tu asistencia</span>
+  <p class="m-0 text-[19px] leading-[1.45]">
+    Cuéntanos si vienes antes del 5 de enero, 2027
+  </p>
+  <label
+    for="nombre"
+    class="m-0 w-full max-w-[320px] text-base leading-[1.45] italic"
+  >
+    Por favor, confirma únicamente las personas correspondientes a los cupos
+    asignados en tu invitación.
+    <br />
+    Escribe el nombre completo de cada una, envíalo y luego continúa con la
+    siguiente.
+  </label>
+  <input
+    id="nombre"
+    type="text"
+    placeholder="Nombre y apellido"
+    class="box-border min-h-12 w-full rounded-full border border-input-border bg-cream-soft px-4 text-center text-[19px] text-olive"
+  />
+  <button
+    type="button"
+    class="inline-flex min-h-11.5 cursor-pointer items-center justify-center rounded-full border-0 bg-olive px-7 text-[13px] font-semibold tracking-[0.2em] text-cream hover:bg-olive-dark"
+  >
+    ENVIAR MENSAJE
+  </button>
+  <p class="m-0 text-[19px] leading-[1.45]">
+    Si no confirmas tu asistencia, asumiremos que <br />
+    no podrás acompañarnos.
+  </p>
+</section>

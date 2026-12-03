@@ -1,0 +1,14 @@
+---
+interface Props {
+  variant: number;
+  size: number;
+  style?: string;
+}
+
+const { variant, size, style = "" } = Astro.props;
+---
+
+<div
+  class={`daisy daisy-${variant}`}
+  style={`width:${size}px;height:${size}px;${style}`}
+></div>

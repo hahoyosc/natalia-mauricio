@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  class?: string;
+  position?: string;
+  arch?: boolean;
+}
+
+const {
+  src,
+  alt,
+  class: className = "h-[380px] w-[calc(100%-32px)]",
+  position = "50% 50%",
+  arch = false,
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    "relative mx-auto box-border overflow-hidden bg-paper p-2.5 shadow-photo",
+    arch && "rounded-t-[130px]",
+    className,
+  ]}
+>
+  <Image
+    src={src}
+    alt={alt}
+    widths={[400, 800]}
+    sizes="430px"
+    class:list={["size-full object-cover", arch && "rounded-t-[120px]"]}
+    style={`object-position:${position}`}
+  />
+</div>

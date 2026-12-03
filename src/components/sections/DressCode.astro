@@ -1,0 +1,33 @@
+---
+import coupleRailing from "../../assets/images/couple-railing.jpg";
+import Daisy from "../ui/Daisy.astro";
+import Ornament from "../ui/Ornament.astro";
+import PhotoFrame from "../ui/PhotoFrame.astro";
+import Icon from "../ui/Icon.astro";
+---
+
+<section class="relative isolate flex w-full flex-col items-center gap-3.5 px-8 py-9 text-center">
+  <Daisy
+    variant={5}
+    size={120}
+    style="right:-46px;top:20px;transform:rotate(-90deg)"
+  />
+  <Ornament type="small" class="top-0 -left-6.5 w-21 -scale-x-100" />
+
+  <PhotoFrame
+    src={coupleRailing}
+    alt="La pareja apoyada en una baranda verde"
+    class="h-57.5 w-44.25"
+    position="50% 40%"
+  />
+  <Icon name="hanger" />
+  <span class="label-caps relative z-1">Código de vestimenta</span>
+  <p class="relative z-1 m-0 font-script text-5xl leading-[1.05]">
+    Hombres guapos
+    <br />
+    Chicas divinas
+  </p>
+  <p class="relative z-1 m-0 text-[17px] leading-[1.45] italic">
+    El blanco se reserva para la novia.
+  </p>
+</section>
