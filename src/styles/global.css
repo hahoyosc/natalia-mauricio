@@ -51,7 +51,7 @@ body {
 
 @utility label-caps {
   font-family: var(--font-serif);
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: 0.26em;
   text-transform: uppercase;

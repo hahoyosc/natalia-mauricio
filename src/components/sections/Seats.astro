@@ -1,14 +1,16 @@
 ---
 interface Props {
-  seats?: number | string;
+  seats: number;
 }
 
-const { seats = "[N]" } = Astro.props;
+const { seats } = Astro.props;
 ---
 
 <section class="flex w-full justify-center gap-4 px-8 py-9 text-center">
-  <div class="text-left">
+  <div class="text-center">
     <p class="label-caps m-0">Cupos reservados para ti</p>
-    <p class="m-0 text-[22px] leading-[1.45]">{seats} cupos</p>
+    <p class="m-0 text-[22px] leading-[1.45]">
+      {seats} {seats === 1 ? "cupo" : "cupos"}
+    </p>
   </div>
 </section>

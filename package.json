@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "invitations:links": "node scripts/invitation-links.mjs",
     "astro": "astro"
   },
   "dependencies": {

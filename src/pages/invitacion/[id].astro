@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Invitation from "../../components/Invitation.astro";
+import { invitations } from "../../data/invitations";
+
+export const getStaticPaths = (() =>
+  invitations.map((invitation) => ({
+    params: { id: invitation.id },
+    props: { invitation },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { invitation } = Astro.props;
+---
+
+<Invitation invitation={invitation} />

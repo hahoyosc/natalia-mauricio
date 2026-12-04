@@ -3,9 +3,10 @@ import "../styles/global.css";
 
 interface Props {
   title?: string;
+  noindex?: boolean;
 }
 
-const { title = "Natalia y Mauricio - Invitación" } = Astro.props;
+const { title = "Natalia y Mauricio - Invitación", noindex = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -16,6 +17,8 @@ const { title = "Natalia y Mauricio - Invitación" } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="referrer" content="no-referrer" />}
     <title>{title}</title>
   </head>
   <body>

@@ -3,7 +3,7 @@ import Daisy from "../ui/Daisy.astro";
 import Icon from "../ui/Icon.astro";
 ---
 
-<section class="relative isolate flex w-full flex-col items-center gap-3.5 px-8 py-9 text-center">
+<section class="relative isolate flex w-full flex-col items-center gap-4.5 px-8 py-9 text-center">
   <Daisy
     variant={3}
     size={150}
@@ -18,32 +18,41 @@ import Icon from "../ui/Icon.astro";
   <Icon name="chat" />
   <span class="label-caps">Confirma tu asistencia</span>
   <p class="m-0 text-[19px] leading-[1.45]">
-    Cuéntanos si vienes antes del 5 de enero, 2027
+    Cuéntanos si vienes antes <br />
+    del 5 de enero, 2027
   </p>
-  <label
-    for="nombre"
-    class="m-0 w-full max-w-[320px] text-base leading-[1.45] italic"
-  >
-    Por favor, confirma únicamente las personas correspondientes a los cupos
-    asignados en tu invitación.
-    <br />
-    Escribe el nombre completo de cada una, envíalo y luego continúa con la
-    siguiente.
-  </label>
-  <input
-    id="nombre"
-    type="text"
-    placeholder="Nombre y apellido"
-    class="box-border min-h-12 w-full rounded-full border border-input-border bg-cream-soft px-4 text-center text-[19px] text-olive"
-  />
   <button
     type="button"
-    class="inline-flex min-h-11.5 cursor-pointer items-center justify-center rounded-full border-0 bg-olive px-7 text-[13px] font-semibold tracking-[0.2em] text-cream hover:bg-olive-dark"
+    disabled
+    aria-describedby="rsvp-status"
+    class="inline-flex min-h-11.5 w-fit max-w-[320px] items-center justify-center rounded-full border-0 bg-olive px-10 py-3 text-xl leading-tight font-semibold text-cream disabled:cursor-not-allowed disabled:opacity-60"
   >
-    ENVIAR MENSAJE
+    Haz clic aquí para <br /> confirmar tu asistencia
   </button>
+  <p class="m-0 w-full max-w-75 text-[19px] leading-[1.45]">
+    Si alguna de las personas incluidas en tus cupos asignados no va a asistir,
+    por favor acláraselo por WhatsApp a cualquiera de los novios:
+  </p>
+  <div class="flex flex-col items-center text-lg">
+    <a
+      href="https://wa.me/573106266697"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="rounded-sm underline underline-offset-4 hover:text-olive-dark"
+    >
+      Novio: 3106266697
+    </a>
+    <a
+      href="https://wa.me/573113374464"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="rounded-sm underline underline-offset-4 hover:text-olive-dark"
+    >
+      Novia: 3113374464
+    </a>
+  </div>
   <p class="m-0 text-[19px] leading-[1.45]">
-    Si no confirmas tu asistencia, asumiremos que <br />
-    no podrás acompañarnos.
+    Si no confirmas tu asistencia, asumiremos <br />
+    que no podrás acompañarnos.
   </p>
 </section>
