@@ -11,6 +11,8 @@ import Rsvp from "./sections/Rsvp.astro";
 import Footer from "./sections/Footer.astro";
 import PhotoFrame from "./ui/PhotoFrame.astro";
 import Daisy from "./ui/Daisy.astro";
+import { Image } from "astro:assets";
+
 import type { Invitation } from "../data/invitations";
 
 import coupleLaughing from "../assets/images/couple-laughing.jpg";
@@ -18,6 +20,7 @@ import rings from "../assets/images/rings.jpg";
 import coupleDaisies from "../assets/images/couple-daisies.jpg";
 import couplePark from "../assets/images/couple-park.jpg";
 import coupleTree from "../assets/images/couple-tree.jpg";
+import floralAccent from "../assets/images/flores-01.png";
 
 interface Props {
   invitation?: Invitation;
@@ -53,8 +56,8 @@ const { invitation } = Astro.props;
     <PhotoFrame
       src={coupleDaisies}
       alt="La pareja besándose detrás de un ramo de margaritas"
-      class="h-57.5 w-44"
-      position="45% 40%"
+      class="h-60 w-48"
+      position="37% 40%"
     />
   </section>
 
@@ -81,4 +84,13 @@ const { invitation } = Astro.props;
     class="h-95 w-[calc(100%-32px)]"
     position="80% 50%"
   />
+  <div class="flex justify-center mt-14 -scale-y-100">
+    <Image
+      src={floralAccent}
+      alt=""
+      widths={[224]}
+      sizes="112px"
+      class="pointer-events-none h-auto w-28 object-contain"
+    />
+  </div>
 </Layout>

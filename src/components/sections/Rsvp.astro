@@ -1,21 +1,22 @@
 ---
 import Daisy from "../ui/Daisy.astro";
-import Icon from "../ui/Icon.astro";
+import { Image } from "astro:assets";
+import daisy from "../../assets/images/flores-02.png";
 ---
 
-<section class="relative isolate flex w-full flex-col items-center gap-4.5 px-8 py-9 text-center">
-  <Daisy
-    variant={3}
-    size={150}
-    style="right:-55px;top:5px;transform:rotate(-90deg)"
-  />
+<section class="relative isolate flex w-full flex-col items-center gap-4.5 px-8 pt-9 text-center">
   <Daisy
     variant={1}
     size={120}
     style="left:-46px;bottom:70px;transform:rotate(90deg)"
   />
-
-  <Icon name="chat" />
+  <Image
+    src={daisy}
+    alt=""
+    widths={[144]}
+    sizes="72px"
+    class="pointer-events-none size-18 shrink-0 object-contain"
+  />
   <span class="label-caps">Confirma tu asistencia</span>
   <p class="m-0 text-[19px] leading-[1.45]">
     Cuéntanos si vienes antes <br />
@@ -25,15 +26,15 @@ import Icon from "../ui/Icon.astro";
     type="button"
     disabled
     aria-describedby="rsvp-status"
-    class="inline-flex min-h-11.5 w-fit max-w-[320px] items-center justify-center rounded-full border-0 bg-olive px-10 py-3 text-xl leading-tight font-semibold text-cream disabled:cursor-not-allowed disabled:opacity-60"
+    class="inline-flex min-h-11.5 w-fit mb-4 max-w-[320px] items-center justify-center rounded-full border-0 bg-olive px-10 py-3 text-xl leading-tight font-semibold text-cream hover:bg-olive-dark hover:cursor-pointer"
   >
     Haz clic aquí para <br /> confirmar tu asistencia
   </button>
-  <p class="m-0 w-full max-w-75 text-[19px] leading-[1.45]">
+  <p class="mb-4 w-full max-w-75 text-[19px] leading-[1.45]">
     Si alguna de las personas incluidas en tus cupos asignados no va a asistir,
     por favor acláraselo por WhatsApp a cualquiera de los novios:
   </p>
-  <div class="flex flex-col items-center text-lg">
+  <div class="flex flex-col items-center text-lg mb-4">
     <a
       href="https://wa.me/573106266697"
       target="_blank"

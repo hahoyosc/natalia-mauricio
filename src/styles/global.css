@@ -47,6 +47,8 @@ body {
   font-family: var(--font-serif);
   font-weight: 500;
   color: var(--color-olive);
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 @utility label-caps {

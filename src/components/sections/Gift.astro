@@ -4,17 +4,16 @@ import Ornament from "../ui/Ornament.astro";
 import Icon from "../ui/Icon.astro";
 ---
 
-<section class="relative isolate flex w-full flex-col items-center gap-3.5 px-8 py-9 text-center">
+<section class="relative isolate flex w-full flex-col items-center gap-3.5 px-18 py-6 text-center">
   <Daisy
     variant={2}
     size={130}
     style="left:-50px;top:16px;transform:rotate(90deg)"
   />
-  <Ornament type="small" class="top-2.5 -right-6.5 w-21" />
+  <Ornament type="small" class="top-2.5 -right-4 w-21 -scale-x-100" />
   <Icon name="gift" />
   <p class="relative z-1 m-0 text-[19px] leading-[1.45]">
-    Tu compañía es lo que más valoramos. <br />
-    Si deseas obsequiarnos algo, recibiremos <br />
-    con gratitud en una lluvia de sobres.
+    Tu compañía es lo que más valoramos. Si deseas obsequiarnos algo,
+    recibiremos con gratitud en <br /> una lluvia de sobres.
   </p>
 </section>

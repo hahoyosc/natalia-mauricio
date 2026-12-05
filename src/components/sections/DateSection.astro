@@ -20,13 +20,24 @@ const { guestName = "Te esperamos" } = Astro.props;
     size={130}
     style="left:-45px;bottom:275px;transform:rotate(90deg)"
   />
-  <Ornament type="branch" class="-bottom-6 left-0 w-37.5" />
-  <Ornament type="branch" class="top-88.5 right-0 w-35 -scale-x-100" />
+  <Ornament type="branch" class="-bottom-12 left-0 w-35 -scale-y-100" />
+  <Ornament
+    type="branch"
+    class="top-94 right-0 w-35 -scale-x-100 -scale-y-100"
+  />
 
-  <p class:list={[
-    "relative z-1 m-0 max-w-full break-words text-balance font-script leading-[1.15]",
-    guestName.length > 20 ? "text-5xl" : guestName.length > 10 ? "text-[64px]" : "text-[88px]",
-  ]}>{guestName}</p>
+  <p
+    class:list={[
+      "relative z-1 m-0 max-w-full wrap-break-word text-balance font-script leading-[1.15]",
+      guestName.length > 20
+        ? "text-5xl"
+        : guestName.length > 10
+          ? "text-[64px]"
+          : "text-[88px]",
+    ]}
+  >
+    {guestName}
+  </p>
   <p class="label-caps relative z-1 mt-4.5 max-w-65 leading-[1.7]!">
     Tenemos el honor de invitarte a nuestra boda
   </p>

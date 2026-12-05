@@ -1,12 +1,14 @@
 ---
 import "../styles/global.css";
+import favicon from "../assets/images/flores-02.png";
 
 interface Props {
   title?: string;
   noindex?: boolean;
 }
 
-const { title = "Natalia y Mauricio - Invitación", noindex = false } = Astro.props;
+const { title = "Natalia y Mauricio - Invitación", noindex = false } =
+  Astro.props;
 ---
 
 <!doctype html>
@@ -14,15 +16,14 @@ const { title = "Natalia y Mauricio - Invitación", noindex = false } = Astro.pr
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href={favicon.src} />
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {noindex && <meta name="referrer" content="no-referrer" />}
     <title>{title}</title>
   </head>
   <body>
-    <main class="mx-auto flex min-h-screen w-full max-w-107.5 flex-col overflow-hidden bg-cream pb-10">
+    <main class="mx-auto flex min-h-screen w-full max-w-107.5 flex-col overflow-hidden bg-cream pt-10 pb-14">
       <slot />
     </main>
   </body>
