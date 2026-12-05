@@ -3,6 +3,8 @@ import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import Invitation from "../../components/Invitation.astro";
 import { invitations } from "../../data/invitations";
 
+export const prerender = true;
+
 export const getStaticPaths = (() =>
   invitations.map((invitation) => ({
     params: { id: invitation.id },

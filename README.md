@@ -40,8 +40,10 @@ pnpm build
 node --test
 ```
 
-Las pruebas revisan el HTML generado: rutas independientes, destinatarios,
-cupos (incluido el singular), metadatos y portada genérica.
+Las pruebas revisan el HTML pre-renderizado de las invitaciones: rutas
+independientes, destinatarios, cupos (incluido el singular) y metadatos.
+También verifican que la portada invoque la plantilla compartida sin datos de
+ningún invitado.
 
 ## Desarrollo
 

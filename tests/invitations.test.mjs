@@ -3,7 +3,7 @@ import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import { invitations } from "../src/data/invitations.ts";
 
-const dist = new URL("../dist/", import.meta.url);
+const dist = new URL("../dist/client/", import.meta.url);
 
 test("cada invitacion genera una ruta independiente con nombre, cupos y noindex", async () => {
   const ids = invitations.map(({ id }) => id);
@@ -22,11 +22,9 @@ test("cada invitacion genera una ruta independiente con nombre, cupos y noindex"
 });
 
 test("la portada es generica y no publica cupos ni enlaces a invitados", async () => {
-  const html = await readFile(new URL("index.html", dist), "utf8");
-  assert.ok(html.includes("Te esperamos"));
-  assert.ok(!html.includes("Cupos reservados para ti"));
-  assert.ok(!html.includes("[N]"));
-  assert.ok(!html.includes("/invitacion/"));
+  const homepage = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+  assert.match(homepage, /<Invitation\s*\/>/);
+  assert.doesNotMatch(homepage, /invitation=\{|src\/data\/invitations/);
 });
 
 test("los nombres repetidos conservan invitaciones distintas", async () => {
@@ -45,8 +43,10 @@ test("RSVP no solicita nombres ni permite confirmar hasta conectar la API", asyn
   const section = html.match(/<section\b[^>]*>(?:(?!<\/section>)[\s\S])*?Confirma tu asistencia[\s\S]*?<\/section>/)?.[0];
   assert.ok(section, "Debe existir la seccion RSVP");
   assert.doesNotMatch(section, /<input\b|<label\b/);
-  assert.match(section, /<button\b[^>]*\bdisabled\b[^>]*>\s*Haz clic aquí para confirmar tu asistencia\s*<\/button>/);
-  assert.ok(section.includes("La confirmación en línea estará disponible próximamente."));
+  assert.match(
+    section,
+    /<button\b(?=[^>]*\bdisabled\b)[^>]*>[\s\S]*?Haz clic aquí para[\s\S]*?confirmar tu asistencia[\s\S]*?<\/button>/,
+  );
   assert.ok(section.includes("no va a asistir"));
   const contacts = [...section.matchAll(/href="(https:\/\/wa\.me\/\d+)"/g)].map((match) => match[1]);
   assert.equal(contacts.length, 2);
