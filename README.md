@@ -28,9 +28,25 @@ referente a sitios externos. Los IDs no contienen nombres, pero **no son
 autenticación**: cualquiera con el enlace puede acceder y `noindex` es solo una
 indicación para buscadores. La lista forma parte del código fuente; no publiques
 el repositorio si no quieres exponerla. No se envía la lista completa al navegador.
-La personalización no registra ni valida confirmaciones de asistencia.
-El botón RSVP está deshabilitado y muestra un aviso hasta integrar la API de
-Google Sheets. Los enlaces de WhatsApp permiten avisar a los novios si alguien
+El botón RSVP de cada invitación envía su ID a `/api/rsvp`. Esta ruta del servidor
+obtiene el nombre y los cupos de la lista y envía `{ id, name, seats }` por POST
+JSON al Apps Script. Solo acepta como éxito `{ "result": "success", "id": "<id enviado>" }`.
+El ID de la implementación web del Apps Script (la parte entre `/s/` y `/exec`)
+se define en `.env` como `GOOGLE_SCRIPT_ID=<id>`; este archivo no se versiona.
+Vite lee `.env` solo al arrancar: reinicia el servidor de desarrollo tras cambiarlo.
+El valor queda incluido en el código del servidor al compilar, así que en Cloudflare
+debe definirse como variable del build. Si falta, la ruta responde error sin llamar a Google.
+El despliegue necesita ejecutar el adaptador de Cloudflare; no basta con servir archivos estáticos.
+No se envían confirmaciones desde la portada genérica.
+
+Durante el envío el botón queda bloqueado. Tras el éxito, se guarda
+`rsvp:confirmed:<id>` con valor `"true"` en localStorage y se mantiene deshabilitado,
+también al recargar. Si el almacenamiento no está disponible, se indica usar WhatsApp.
+La bandera es por invitación y navegador: borrarla, usar otro dispositivo o enviar
+simultáneamente desde varias pestañas puede repetir la solicitud. El Apps Script debe
+deduplicar por ID para garantizar una sola confirmación, incluso si guarda los datos
+pero se pierde la respuesta. Los errores permiten reintentar y no guardan la bandera.
+Los enlaces de WhatsApp permiten avisar a los novios si alguien
 dentro de los cupos asignados no asistirá; no registran una confirmación.
 
 ## Validación
@@ -43,7 +59,8 @@ node --test
 Las pruebas revisan el HTML pre-renderizado de las invitaciones: rutas
 independientes, destinatarios, cupos (incluido el singular) y metadatos.
 También verifican que la portada invoque la plantilla compartida sin datos de
-ningún invitado.
+ningún invitado. Las pruebas de RSVP simulan el Apps Script y el almacenamiento
+del navegador: no envían confirmaciones reales.
 
 ## Desarrollo
 

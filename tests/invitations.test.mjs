@@ -38,11 +38,13 @@ test("los nombres repetidos conservan invitaciones distintas", async () => {
   }
 });
 
-test("RSVP no solicita nombres ni permite confirmar hasta conectar la API", async () => {
+test("RSVP usa la invitacion y conserva los contactos de WhatsApp", async () => {
   const html = await readFile(new URL(`invitacion/${invitations[0].id}/index.html`, dist), "utf8");
   const section = html.match(/<section\b[^>]*>(?:(?!<\/section>)[\s\S])*?Confirma tu asistencia[\s\S]*?<\/section>/)?.[0];
   assert.ok(section, "Debe existir la seccion RSVP");
   assert.doesNotMatch(section, /<input\b|<label\b/);
+  assert.ok(section.includes(`data-invitation-id="${invitations[0].id}"`));
+  assert.match(section, /data-rsvp-status/);
   assert.match(
     section,
     /<button\b(?=[^>]*\bdisabled\b)[^>]*>[\s\S]*?Haz clic aquí para[\s\S]*?confirmar tu asistencia[\s\S]*?<\/button>/,

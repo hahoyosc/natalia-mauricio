@@ -2,9 +2,20 @@
 import Daisy from "../ui/Daisy.astro";
 import { Image } from "astro:assets";
 import daisy from "../../assets/images/flores-02.png";
+import type { Invitation } from "../../data/invitations";
+
+interface Props {
+  invitation?: Invitation;
+}
+
+const { invitation } = Astro.props;
 ---
 
-<section class="relative isolate flex w-full flex-col items-center gap-4.5 px-8 pt-9 text-center">
+<section
+  data-rsvp
+  data-invitation-id={invitation?.id}
+  class="relative isolate flex w-full flex-col items-center gap-4.5 px-8 pt-9 text-center"
+>
   <Daisy
     variant={1}
     size={120}
@@ -24,32 +35,44 @@ import daisy from "../../assets/images/flores-02.png";
   </p>
   <button
     type="button"
+    data-rsvp-button
     disabled
     aria-describedby="rsvp-status"
-    class="inline-flex min-h-11.5 w-fit mb-4 max-w-[320px] items-center justify-center rounded-full border-0 bg-olive px-10 py-3 text-xl leading-tight font-semibold text-cream hover:bg-olive-dark hover:cursor-pointer"
+    class="inline-flex min-h-11.5 w-fit mb-4 max-w-[320px] items-center justify-center rounded-full border-0 bg-olive px-10 py-3 text-xl leading-tight font-semibold text-cream enabled:hover:bg-olive-dark enabled:hover:cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
   >
     Haz clic aquí para <br /> confirmar tu asistencia
   </button>
+  <p
+    id="rsvp-status"
+    data-rsvp-status
+    role="status"
+    aria-live="polite"
+    class="mx-16 text-lg"
+  >
+    {invitation
+      ? "Activa JavaScript para confirmar tu asistencia."
+      : "Abre el enlace que te enviamos para confirmar tu asistencia."}
+  </p>
   <p class="mb-4 w-full max-w-75 text-[19px] leading-[1.45]">
     Si alguna de las personas incluidas en tus cupos asignados no va a asistir,
     por favor acláraselo por WhatsApp a cualquiera de los novios:
   </p>
-  <div class="flex flex-col items-center text-lg mb-4">
-    <a
-      href="https://wa.me/573106266697"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="rounded-sm underline underline-offset-4 hover:text-olive-dark"
-    >
-      Novio: 3106266697
-    </a>
+  <div class="flex flex-col items-center text-lg mb-4 w-40 gap-6">
     <a
       href="https://wa.me/573113374464"
       target="_blank"
       rel="noopener noreferrer"
       class="rounded-sm underline underline-offset-4 hover:text-olive-dark"
     >
-      Novia: 3113374464
+      Haz clic aquí para escribirle a Natalia
+    </a>
+    <a
+      href="https://wa.me/573106266697"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="rounded-sm underline underline-offset-4 hover:text-olive-dark"
+    >
+      Haz clic aquí para escribirle a Mauricio
     </a>
   </div>
   <p class="m-0 text-[19px] leading-[1.45]">
@@ -57,3 +80,9 @@ import daisy from "../../assets/images/flores-02.png";
     que no podrás acompañarnos.
   </p>
 </section>
+
+<script>
+  import { initRsvp } from "../../scripts/rsvp.ts";
+
+  document.querySelectorAll<HTMLElement>("[data-rsvp]").forEach(initRsvp);
+</script>

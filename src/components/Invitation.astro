@@ -15,11 +15,11 @@ import { Image } from "astro:assets";
 
 import type { Invitation } from "../data/invitations";
 
-import coupleLaughing from "../assets/images/couple-laughing.jpg";
+import coupleLaughing from "../assets/images/couple-hugging.jpeg";
 import rings from "../assets/images/rings.jpg";
 import coupleDaisies from "../assets/images/couple-daisies.jpg";
 import couplePark from "../assets/images/couple-park.jpg";
-import coupleTree from "../assets/images/couple-tree.jpg";
+import coupleTree from "../assets/images/couple-tree.jpeg";
 import floralAccent from "../assets/images/flores-01.png";
 
 interface Props {
@@ -35,7 +35,7 @@ const { invitation } = Astro.props;
     src={coupleLaughing}
     alt="La pareja riendo junta bajo un árbol"
     class="h-107.5 w-[calc(100%-32px)]"
-    position="55% 40%"
+    position="30% 40%"
   />
   <Message />
   <DateSection guestName={invitation?.name} />
@@ -75,13 +75,13 @@ const { invitation } = Astro.props;
     />
   </section>
 
-  <Rsvp />
+  <Rsvp invitation={invitation} />
   <Footer />
 
   <PhotoFrame
     src={coupleTree}
     alt="La pareja sentada junto a un árbol enorme"
-    class="h-95 w-[calc(100%-32px)]"
+    class="h-110 w-[calc(100%-32px)]"
     position="80% 50%"
   />
   <div class="flex justify-center mt-14 -scale-y-100">
