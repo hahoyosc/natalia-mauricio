@@ -91,5 +91,7 @@ export const invitations: Invitation[] = [
   { id: "1e0e9751143ebcac", name: "Familia Pérez Echeverri", seats: 3 },
   { id: "ea3ae2e9a04523df", name: "Astrid", seats: 1 },
   { id: "e5f81938556d9d86", name: "Marcos y Camila", seats: 2 },
-  { id: "230f518b5443165a", name: "Ángel", seats: 2 },
+  { id: "230f518b5443165a", name: "Ángel Palacio", seats: 1 },
+  { id: "04f2725c223232d6", name: "Hugo y esposa", seats: 2 },
+  { id: "70f7b88ecd25b8f9", name: "Carlos y esposa", seats: 2 },
 ];
